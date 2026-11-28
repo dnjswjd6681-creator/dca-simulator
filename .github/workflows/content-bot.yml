@@ -1,9 +1,10 @@
 name: content-bot
 
 on:
-  schedule:
-    - cron: "7 22 * * *"   # 매일 07:07 KST — 블로그 1 + X 1 (미장 마감 후)
-    - cron: "37 7 * * *"   # 매일 16:37 KST — X 1 (국장 마감 후)
+  # ⏸ 자동 발행 중단됨. 다시 켜려면 아래 3줄 앞의 '# '를 지우세요.
+  # schedule:
+  #   - cron: "7 22 * * *"   # 매일 07:07 KST — 블로그 1 + X 1
+  #   - cron: "37 7 * * *"   # 매일 16:37 KST — X 1
   workflow_dispatch:        # Actions 탭에서 수동 실행
     inputs:
       mode:
