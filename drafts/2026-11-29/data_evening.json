@@ -1,0 +1,791 @@
+{
+ "collected_at_kst": "2026-11-29 01:21",
+ "us_indices": [
+  {
+   "name": "S&P500",
+   "symbol": "^GSPC",
+   "date": "2026-11-27",
+   "close": 7297.49,
+   "chg_1d_%": 1.6,
+   "chg_5d_%": 1.7,
+   "chg_1m_%": -5.77
+  },
+  {
+   "name": "나스닥",
+   "symbol": "^IXIC",
+   "date": "2026-11-27",
+   "close": 24129.5,
+   "chg_1d_%": 2.31,
+   "chg_5d_%": 1.05,
+   "chg_1m_%": -9.12
+  },
+  {
+   "name": "다우",
+   "symbol": "^DJI",
+   "date": "2026-11-27",
+   "close": 50774.94,
+   "chg_1d_%": 1.18,
+   "chg_5d_%": 3.42,
+   "chg_1m_%": -3.24
+  },
+  {
+   "name": "필라델피아반도체",
+   "symbol": "^SOX",
+   "date": "2026-11-27",
+   "close": 9186.71,
+   "chg_1d_%": 4.69,
+   "chg_5d_%": -2.47,
+   "chg_1m_%": -21.37
+  },
+  {
+   "name": "러셀2000",
+   "symbol": "^RUT",
+   "date": "2026-11-27",
+   "close": 2750.3,
+   "chg_1d_%": 1.71,
+   "chg_5d_%": 3.59,
+   "chg_1m_%": -2.83
+  },
+  {
+   "name": "VIX",
+   "symbol": "^VIX",
+   "date": "2026-11-27",
+   "close": 23.81,
+   "chg_1d_%": -11.16,
+   "chg_5d_%": -33.66,
+   "chg_1m_%": 38.43
+  }
+ ],
+ "us_stocks": [
+  {
+   "name": "엔비디아",
+   "symbol": "NVDA",
+   "date": "2026-11-27",
+   "close": 150.49,
+   "chg_1d_%": 0.8,
+   "chg_5d_%": 3.09,
+   "chg_1m_%": -30.13
+  },
+  {
+   "name": "애플",
+   "symbol": "AAPL",
+   "date": "2026-11-27",
+   "close": 358.54,
+   "chg_1d_%": 0.83,
+   "chg_5d_%": 2.67,
+   "chg_1m_%": 4.28
+  },
+  {
+   "name": "마이크로소프트",
+   "symbol": "MSFT",
+   "date": "2026-11-27",
+   "close": 492.85,
+   "chg_1d_%": 0.6,
+   "chg_5d_%": -1.09,
+   "chg_1m_%": -7.19
+  },
+  {
+   "name": "알파벳",
+   "symbol": "GOOGL",
+   "date": "2026-11-27",
+   "close": 274.96,
+   "chg_1d_%": 0.68,
+   "chg_5d_%": 0.84,
+   "chg_1m_%": -15.37
+  },
+  {
+   "name": "아마존",
+   "symbol": "AMZN",
+   "date": "2026-11-27",
+   "close": 254.12,
+   "chg_1d_%": 3.96,
+   "chg_5d_%": -1.26,
+   "chg_1m_%": -0.19
+  },
+  {
+   "name": "메타",
+   "symbol": "META",
+   "date": "2026-11-27",
+   "close": 628.96,
+   "chg_1d_%": 3.13,
+   "chg_5d_%": 5.49,
+   "chg_1m_%": 2.69
+  },
+  {
+   "name": "테슬라",
+   "symbol": "TSLA",
+   "date": "2026-11-27",
+   "close": 400.0,
+   "chg_1d_%": 5.22,
+   "chg_5d_%": 6.83,
+   "chg_1m_%": -1.04
+  },
+  {
+   "name": "브로드컴",
+   "symbol": "AVGO",
+   "date": "2026-11-27",
+   "close": 312.34,
+   "chg_1d_%": 3.82,
+   "chg_5d_%": -9.9,
+   "chg_1m_%": -11.22
+  },
+  {
+   "name": "팔란티어",
+   "symbol": "PLTR",
+   "date": "2026-11-27",
+   "close": 172.17,
+   "chg_1d_%": 5.24,
+   "chg_5d_%": 12.03,
+   "chg_1m_%": -12.52
+  },
+  {
+   "name": "TSMC",
+   "symbol": "TSM",
+   "date": "2026-11-27",
+   "close": 353.34,
+   "chg_1d_%": 3.21,
+   "chg_5d_%": 0.36,
+   "chg_1m_%": -19.61
+  }
+ ],
+ "kr_indices": [
+  {
+   "name": "코스피",
+   "symbol": "^KS11",
+   "date": "2026-11-27",
+   "close": 4915.68,
+   "chg_1d_%": 4.34,
+   "chg_5d_%": 0.94,
+   "chg_1m_%": -17.21
+  },
+  {
+   "name": "코스닥",
+   "symbol": "^KQ11",
+   "date": "2026-11-27",
+   "close": 708.99,
+   "chg_1d_%": 8.13,
+   "chg_5d_%": 9.81,
+   "chg_1m_%": -5.87
+  }
+ ],
+ "kr_stocks": [
+  {
+   "name": "삼성전자",
+   "symbol": "005930.KS",
+   "date": "2026-11-27",
+   "close": 179100.0,
+   "chg_1d_%": 4.55,
+   "chg_5d_%": -2.18,
+   "chg_1m_%": -22.8
+  },
+  {
+   "name": "SK하이닉스",
+   "symbol": "000660.KS",
+   "date": "2026-11-27",
+   "close": 1110000.0,
+   "chg_1d_%": 5.41,
+   "chg_5d_%": -0.27,
+   "chg_1m_%": -27.26
+  },
+  {
+   "name": "LG에너지솔루션",
+   "symbol": "373220.KS",
+   "date": "2026-11-27",
+   "close": 316500.0,
+   "chg_1d_%": 4.8,
+   "chg_5d_%": 5.68,
+   "chg_1m_%": -11.1
+  },
+  {
+   "name": "현대차",
+   "symbol": "005380.KS",
+   "date": "2026-11-27",
+   "close": 269000.0,
+   "chg_1d_%": 3.86,
+   "chg_5d_%": 5.49,
+   "chg_1m_%": -8.03
+  },
+  {
+   "name": "삼성바이오로직스",
+   "symbol": "207940.KS",
+   "date": "2026-11-27",
+   "close": 1351000.0,
+   "chg_1d_%": 1.05,
+   "chg_5d_%": -0.3,
+   "chg_1m_%": -1.1
+  },
+  {
+   "name": "NAVER",
+   "symbol": "035420.KS",
+   "date": "2026-11-27",
+   "close": 163400.0,
+   "chg_1d_%": 2.0,
+   "chg_5d_%": 1.11,
+   "chg_1m_%": -6.58
+  }
+ ],
+ "macro": [
+  {
+   "name": "원/달러",
+   "symbol": "KRW=X",
+   "date": "2026-11-28",
+   "close": 1333.9,
+   "chg_1d_%": -0.72,
+   "chg_5d_%": -0.77,
+   "chg_1m_%": -0.3
+  },
+  {
+   "name": "달러인덱스",
+   "symbol": "DX-Y.NYB",
+   "date": "2026-11-27",
+   "close": 104.01,
+   "chg_1d_%": 0.33,
+   "chg_5d_%": 0.11,
+   "chg_1m_%": 1.78
+  },
+  {
+   "name": "미국10년물(%)",
+   "symbol": "^TNX",
+   "date": "2026-11-27",
+   "close": 4.94,
+   "chg_1d_%": 1.82,
+   "chg_5d_%": -2.3,
+   "chg_1m_%": -2.16
+  },
+  {
+   "name": "WTI유가",
+   "symbol": "CL=F",
+   "date": "2026-11-27",
+   "close": 83.08,
+   "chg_1d_%": -0.72,
+   "chg_5d_%": -0.16,
+   "chg_1m_%": -19.17
+  },
+  {
+   "name": "금",
+   "symbol": "GC=F",
+   "date": "2026-11-27",
+   "close": 3639.6,
+   "chg_1d_%": 2.94,
+   "chg_5d_%": -1.25,
+   "chg_1m_%": -10.17
+  }
+ ],
+ "crypto": {
+  "total_mcap_usd_trillion": 2.066,
+  "mcap_chg_24h_%": -3.75,
+  "btc_dominance_%": 57.78,
+  "eth_dominance_%": 9.73,
+  "prices": {
+   "bitcoin": {
+    "usd": 59394,
+    "krw": 79199740,
+    "chg_24h_%": -0.89
+   },
+   "ethereum": {
+    "usd": 1646.88,
+    "krw": 2196070,
+    "chg_24h_%": -1.31
+   },
+   "solana": {
+    "usd": 70.5,
+    "krw": 94005,
+    "chg_24h_%": -2.01
+   },
+   "ripple": {
+    "usd": 0.9387,
+    "krw": 1251.73,
+    "chg_24h_%": -0.89
+   }
+  },
+  "fear_greed": [
+   {
+    "value": 10,
+    "label": "Extreme Fear"
+   },
+   {
+    "value": 12,
+    "label": "Extreme Fear"
+   },
+   {
+    "value": 11,
+    "label": "Extreme Fear"
+   },
+   {
+    "value": 13,
+    "label": "Extreme Fear"
+   },
+   {
+    "value": 11,
+    "label": "Extreme Fear"
+   },
+   {
+    "value": 11,
+    "label": "Extreme Fear"
+   },
+   {
+    "value": 11,
+    "label": "Extreme Fear"
+   }
+  ],
+  "stablecoin_supply_usd_billion": 281.4,
+  "stablecoin_7d_chg_usd_billion": -1.05
+ },
+ "news": {
+  "미국주식": [
+   {
+    "title": "Semiconductor chips are the new oil. Here's why",
+    "summary": "Semiconductor exports overtook oil and gas for the first time in 2026, as the AI boom fueled chip demand.",
+    "link": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+    "published": "Thu, 26 Nov 2026 17:52:15 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "Nvidia's billion-dollar board bet: Who's protected as lawsuits mount?",
+    "summary": "Nvidia's board is under investigation, and directors are already defendants in a shareholder lawsuit accusing them of failing to properly oversee the company.",
+    "link": "https://www.cnbc.com/2026/11/25/nvidias-billion-dollar-board-bet-whos-protected-as-lawsuits-mount.html",
+    "published": "Fri, 27 Nov 2026 14:47:33 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "AI debt markets shudder as Nvidia's top 'banker' returns",
+    "summary": "Fears about some companies' AI debt ramped higher Tuesday, a day after Jensen Huang's return as Nvidia CEO.",
+    "link": "https://www.cnbc.com/2026/11/24/nvidia-jensen-huang-ai-credit-markets.html",
+    "published": "Tue, 24 Nov 2026 21:52:05 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "Kalshi daily volume of ‘perps’ trading begins to top its prediction markets",
+    "summary": "The product, the first one beyond event contracts, was introduced in May.",
+    "link": "https://www.cnbc.com/2026/11/24/kalshi-perps-volume-prediction-markets.html",
+    "published": "Tue, 24 Nov 2026 23:03:24 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "Nvidia surge: What investors should do with the stock and the AI trade now",
+    "summary": "The market is loving the return of Jensen Huang, but investors and lawmakers have their guards up.",
+    "link": "https://www.cnbc.com/2026/11/23/nvidia-stock-jensen-huang-ai-trade.html",
+    "published": "Mon, 23 Nov 2026 22:43:38 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "The biggest money-making energy trade looks over. What to buy instead",
+    "summary": "The epic boom in refinery-related stocks is unwinding.",
+    "link": "https://www.cnbc.com/2026/11/23/refinery-stocks-crack-spreads.html",
+    "published": "Mon, 23 Nov 2026 12:00:20 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "Top Wall Street analysts favor these 3 dividend stocks for strong returns",
+    "summary": "Wall Street analysts can help shortlist attractive dividend-paying stocks, as their recommendations are backed by thorough analysis of a company's financials.",
+    "link": "https://www.cnbc.com/2026/11/22/top-wall-street-analysts-favor-these-stocks-for-strong-returns.html",
+    "published": "Sun, 22 Nov 2026 12:13:56 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "The Nasdaq is in freefall. Here's one stock to look at",
+    "summary": "Elevated options premiums are creating an opportunity in Amazon",
+    "link": "https://www.cnbc.com/2026/11/22/the-nasdaq-is-in-freefall-heres-one-stock-to-look-at.html",
+    "published": "Sun, 22 Nov 2026 12:10:39 GMT",
+    "source": "CNBC Markets"
+   },
+   {
+    "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
+    "summary": "Oil prices have sold off in November as investors see a recovery in Middle East exports leading to surpluses for the first time since the war began.",
+    "link": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
+    "published": "Sat, 28 Nov 2026 14:34:51 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+    "summary": "Even as consumers face macroeconomic headwinds, retailers are expecting robust holiday spending through Black Friday and beyond.",
+    "link": "https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html",
+    "published": "Fri, 27 Nov 2026 22:00:57 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth",
+    "summary": "AI shopping agents from OpenAI, Meta, Google and Instinct promise to help users shop, but they're hitting roadblocks at Amazon and other retailers.",
+    "link": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+    "published": "Fri, 27 Nov 2026 16:43:14 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "AI data center boom strains construction labor across the U.S.",
+    "summary": "CNBC traveled to Abilene, Texas to see how the AI data center construction boom is impacting the local economy in both positive and negative ways.",
+    "link": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+    "published": "Sat, 28 Nov 2026 14:00:01 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
+    "summary": "Berkshire Hathaway's PacifiCorp and attorneys for thousands of plaintiffs are welcoming a decision by Oregon's Supreme Court to widen its review of a 2023 lower court trial in which a jury awarded more than one billion in damages over four wildfires in 2020.",
+    "link": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
+    "published": "Sat, 28 Nov 2026 13:46:46 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+    "summary": "The November sell-off has so far pushed the S&amp;P 500 into a correction. History shows that a correction doesn't always lead to a bear market, or a recession.",
+    "link": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+    "published": "Fri, 27 Nov 2026 13:21:56 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "Trump demands probe into 'record setting error' after third-quarter GDP data gets massive revision higher",
+    "summary": "President Donald Trump on Thursday deemed the latest gross domestic product revision a mistake, claiming that it should be \"immediately investigated.\"",
+    "link": "https://www.cnbc.com/2026/11/26/trump-gdp-revision-investigation.html",
+    "published": "Fri, 27 Nov 2026 15:52:00 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
+    "summary": "The Kingdom is moving from \"spending and delivery at any cost\" to \"spending and delivery at the right cost,\" Economic Minister Faisal Alibrahim told CNBC.",
+    "link": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html",
+    "published": "Sat, 28 Nov 2026 06:00:01 GMT",
+    "source": "CNBC Top"
+   },
+   {
+    "title": "We are living in perilous times if Nvidia CEO Jensen Huang dictates your 401(k) balance",
+    "summary": "Why did a futurist with Huang’s prescient vision build a company where all roads lead to him?",
+    "link": "https://www.marketwatch.com/story/we-are-living-in-perilous-times-if-nvidias-jensen-huang-dictates-your-401-k-balance-e0942d1e?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 16:00:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "I’ve been married for 58 years. It’s ‘our’ money, not ‘his’ and ‘hers.’ Why do so many couples keep their finances separate?",
+    "summary": "“My wife stopped working outside the home in 1970.”",
+    "link": "https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 15:30:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "I’m in my 70s and buying a new BMW X1. Should I put my only son on the title?",
+    "summary": "“Given my age, I never make a major new purchase without thinking about the future.”",
+    "link": "https://www.marketwatch.com/story/im-in-my-70s-and-buying-a-new-bmw-x1-should-i-put-my-only-son-on-the-title-25731040?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 15:00:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "What’s the most tax-efficient way to donate to charity?",
+    "summary": "How to make your donations beneficial for both you and the recipient",
+    "link": "https://www.marketwatch.com/story/whats-the-most-tax-efficient-way-to-donate-to-charity-3f5864bb?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 14:27:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "My husband secretly sends his ex-wife $1,500 a month after she lost her job. We have $2.4 million saved. Has he lied by omission?",
+    "summary": "“He explained that he wasn’t trying to hide the payment, but his former wife lost her job in a medical billing company.”",
+    "link": "https://www.marketwatch.com/story/my-husband-secretly-sends-his-ex-wife-1-500-a-month-after-she-lost-her-job-we-have-2-4-million-saved-has-he-lied-by-omission-ede1972a?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 14:01:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite?",
+    "summary": "Doing nothing and maintaining an even temperament is often the work of gods.",
+    "link": "https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 13:30:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "Clearing out my parents’ house was a legal nightmare. How can I downsize without putting my kids through the same ordeal?",
+    "summary": "Some countercultural advice this Black Friday: stop buying stuff, plus other rules for downsizing.",
+    "link": "https://www.marketwatch.com/story/clearing-out-my-parents-house-was-a-legal-nightmare-how-can-i-downsize-without-putting-my-children-through-the-same-ordeal-6537d804?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 13:00:00 GMT",
+    "source": "MarketWatch"
+   },
+   {
+    "title": "These tech stocks may let you play defense without giving up on AI",
+    "summary": "Amphenol, CDW, Sensata Technologies and TE Connectivity stood out when an Evercore analyst did a stress test of the hardware-related stocks he covers.",
+    "link": "https://www.marketwatch.com/story/these-tech-stocks-may-let-you-play-defense-without-giving-up-on-ai-523ce26d?mod=mw_rss_topstories",
+    "published": "Sat, 28 Nov 2026 12:30:00 GMT",
+    "source": "MarketWatch"
+   }
+  ],
+  "국내주식": [
+   {
+    "title": "판교신도시 개발 추진한 김윤기 전 건교부 장관 별세",
+    "summary": "(서울=연합뉴스) 이충원 기자 = 김대중 정부에서 판교신도시 건설 추진을 본격화한 김윤기(金允起) 전 건설교통부 장관이 27일 오후 5시 22분...",
+    "link": "https://www.yna.co.kr/view/AKR20261128046500505",
+    "published": "Sat, 28 Nov 2026 18:46:07 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "상파울루 국제관계국장 \"기술, 고립 아닌 연결·성장 위한 도구\"",
+    "summary": "(상파울루=연합뉴스) 성도현 기자 = &quot;기술은 사람을 대체하거나 사람을 주변 현실에서 고립시키는 도구가 아니라, 타인과 관계를 맺도록 연결하고 ...",
+    "link": "https://www.yna.co.kr/view/AKR20261128043800371",
+    "published": "Sat, 28 Nov 2026 18:08:05 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "韓총리, 삼전·하이닉스에 \"채용 많이 해달라\"…청년간담회도",
+    "summary": "(서울=연합뉴스) 황윤기 기자 = 한성숙 국무총리는 28일 청년들의 취업 현실을 점검하고 삼성전자·SK하이닉스 등 대기업 관계자들에게 채용을 늘...",
+    "link": "https://www.yna.co.kr/view/AKR20261128043500001",
+    "published": "Sat, 28 Nov 2026 17:37:33 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "분당 재건축 선도지구 8곳 \"재초환 조속 폐지\" 공동성명",
+    "summary": "(서울=연합뉴스) 임기창 기자 = 1기 신도시 재건축에 참여하는 경기 성남시 분당구 선도지구 대표들이 재건축 초과이익 환수제(재초환)의 조속한 ...",
+    "link": "https://www.yna.co.kr/view/AKR20261128042900003",
+    "published": "Sat, 28 Nov 2026 17:34:23 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "GS, 동해 AI 데이터센터 첫삽…허태수 \"AI산업 미래 명소될 것\"",
+    "summary": "(서울=연합뉴스) 장하나 기자 = GS그룹이 총 30조원 규모를 투자하는 인공지능(AI) 데이터센터 사업의 첫 삽을 떴다.",
+    "link": "https://www.yna.co.kr/view/AKR20261127140100003",
+    "published": "Sat, 28 Nov 2026 12:05:00 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "[부고] 임문택(IBK연금보험 사장)씨 모친상",
+    "summary": "▲ 한정자씨(향년 100세) 별세, 임윤택·임문택(IBK연금보험 사장)·임수복·임연례·임양례·임미례씨 모친상, 정윤숙·배인숙·이영애씨 시모상, ...",
+    "link": "https://www.yna.co.kr/view/AKR20261128027400002",
+    "published": "Sat, 28 Nov 2026 11:17:08 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "춘천시 골목상권 살리기 총력…야시장에 7만9천명 발길",
+    "summary": "(춘천=연합뉴스) 이상학 기자 = 강원 춘천시가 올해 전통시장과 골목상권 활성화를 위해 야시장 운영부터 소비 촉진, 규제 완화까지 다양한 민생경...",
+    "link": "https://www.yna.co.kr/view/AKR20261127141500062",
+    "published": "Sat, 28 Nov 2026 11:10:00 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "[마이더스] 연말정산, 환급 아닌 점검의 시간",
+    "summary": "해마다 12월이 되면 연말정산이 화제에 오르지만 법인을 운영하는 대표에게 이 시기는 환급액을 따지기보다 본인의 세 부담과 조직의 급여 체계를 점...",
+    "link": "https://www.yna.co.kr/view/AKR20261127066700980",
+    "published": "Sat, 28 Nov 2026 10:30:02 +0900",
+    "source": "연합뉴스 경제"
+   },
+   {
+    "title": "건물 다 지었는데 \"공사 멈춰라\" 명령…날벼락 맞은 구글",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/2026112862197",
+    "published": "Sat, 28 Nov 2026 19:43:54 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "기본급 2.6% 올린다…포스코 임금합의안 65% 찬성 가결",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/2026112861587",
+    "published": "Sat, 28 Nov 2026 17:49:46 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "300만원 육박하던 하이닉스가 111만원…결국 꺼낸 '승부수' [분석+]",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/2026112861537",
+    "published": "Sat, 28 Nov 2026 17:41:02 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "연기금이 727억 사들였다…AI 냉각·로봇으로 날아오른 이곳",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/202611274928i",
+    "published": "Sat, 28 Nov 2026 15:00:09 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "앤트로픽 공모가마저 깨졌는데…줄줄이 베팅 나선 이유 [이수의 ETF줌인]",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/2026112752156",
+    "published": "Sat, 28 Nov 2026 15:00:03 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "퇴근했는데 밤 10시 다시 출근…DL 회장, 직원 수백명 호출 논란",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/2026112860247",
+    "published": "Sat, 28 Nov 2026 14:06:17 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "코스피 5000선 뚫을까…증안펀드·젠슨 황에 쏠린 눈[다음주 주요변수 미리보기]",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/202611275312i",
+    "published": "Sat, 28 Nov 2026 12:00:04 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "\"주식 더 담고 현금 줄여라\"… 자산배분 키워드는 '한국·미국·인프라'[2027년 대전망]",
+    "summary": "",
+    "link": "https://www.hankyung.com/article/202611273951i",
+    "published": "Sat, 28 Nov 2026 09:00:12 +0900",
+    "source": "한국경제 증권"
+   },
+   {
+    "title": "중앙그룹 두 번째 대형 매각 시험대…SK호라이즌 거래 종결도 관심 [M&A복덕방]",
+    "summary": "다음주 인수·합병(M&amp;A) 시장에서는 중앙그룹 회생 일정이 잇따라 돌아온다. 메가박스중앙은 다음달 1일 회생계획안을 제출해야 하고 JTBC는 같은 달 4일 인수의향서 접수를 마감한..",
+    "link": "https://www.mk.co.kr/news/stock/12220763",
+    "published": "Sat, 28 Nov 2026 19:58:44 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "“복리의 마법으로 손실 방어”…AI로 노후자금 굴리는 시대 [여의도란도란]",
+    "summary": "송인성 디셈버앤컴퍼니 대표 인터뷰 코스피 19% 하락 때 핀트 3%대 손실 고객 평균 투자액 6년 새 6.5배 증가 “단기·중기·장기 자금 구분 투자해야”“복리의 마법은 변동성을 ..",
+    "link": "https://www.mk.co.kr/news/stock/12220762",
+    "published": "Sat, 28 Nov 2026 19:58:23 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "증시 급락 속 30% ‘껑충’…코스닥 2위 오른 레인보우로보틱스 [이주의 Bull기둥]",
+    "summary": "27일 시가총액도 10조 돌파 한달새 시총 순위 3계단 상승 삼성전자와의 협력 강화되고 CES서 로봇 비중 확대 기대국내 증시 급락 속에 레인보우로보틱스가 사상 처음으로 코스닥 시..",
+    "link": "https://www.mk.co.kr/news/stock/12220750",
+    "published": "Sat, 28 Nov 2026 18:51:42 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "“외국인만 224조원 판 코스피, 반토막인데 오르긴 할까요”…당국, 증안펀드 승부수",
+    "summary": "AI 거품·피크아웃 우려·고금리 등 삼전 분기 영업익 100조에도 ‘팔자’ 개미마저 빠져나가며 반등 버거워삼성전자와 SK하이닉스가 인공지능(AI) 반도체 특수에 힘입어 역대급 실적..",
+    "link": "https://www.mk.co.kr/news/stock/12220735",
+    "published": "Sat, 28 Nov 2026 17:39:46 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "“참으면서 진행했는데 갑자기”…생방 중 눈물 쏟은 주식전문가, 왜?",
+    "summary": "국내 증시가 미국 추가 금리 인상, AI 거품론 등 대외 악재로 급락한 가운데 최근 생방송 도중 눈물을 흘려 화제가 된 주식 전문가가 당시의 상황에 대해 입을 열였다. 증시의 추가..",
+    "link": "https://www.mk.co.kr/news/stock/12220717",
+    "published": "Sat, 28 Nov 2026 16:21:18 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "“스미마셍, 엔화가 없는데요”…일본 라멘집서 원화코인 쓸 날 올까",
+    "summary": "외국인 관광객은 달러 스테이블코인으로 결제하고 국내 가맹점은 원화로 대금을 받는다. BC카드가 지난 8월 미국 코인베이스, 국내 디지털자산 기업 웨이브릿지와 검증한 결제 방식이다...",
+    "link": "https://www.mk.co.kr/news/economy/12220665",
+    "published": "Sat, 28 Nov 2026 10:31:16 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "주가 급락에 자사주 매입 속도 내는 SK하이닉스…하루 매수 주문 70만주로",
+    "summary": "SK하이닉스가 하루 자사주 매수 주문량을 약 35만주에서 70만주로 늘린다. 주가가 6월 장중 고점보다 60% 넘게 떨어지자 지난달 이사회에서 결정한 자사주 매입에 속도를 내기로 ..",
+    "link": "https://www.mk.co.kr/news/business/12220647",
+    "published": "Sat, 28 Nov 2026 09:33:47 +09:00",
+    "source": "매일경제 증권"
+   },
+   {
+    "title": "한국서 5% 뛴 SK하이닉스, 미국선 7%대 급등…나스닥도 2.31%↑",
+    "summary": "27일(현지시간) 뉴욕증시에서 마이크론과 SK하이닉스 미국주식예탁증서(ADR)가 나란히 7% 넘게 뛰었다. 추수감사절 휴장 이후 첫 거래일에 메모리 반도체주로 매수세가 몰리면서 필..",
+    "link": "https://www.mk.co.kr/news/stock/12220603",
+    "published": "Sat, 28 Nov 2026 06:58:26 +09:00",
+    "source": "매일경제 증권"
+   }
+  ],
+  "크립토": [
+   {
+    "title": "Tether adds $10 million in Bitdeer stock after holding through an 87% drop",
+    "summary": "",
+    "link": "https://www.coindesk.com/business/2026/11/28/tether-adds-usd10-million-in-bitdeer-stock-after-holding-through-an-87-drop",
+    "published": "Sat, 28 Nov 2026 16:01:54 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
+    "summary": "",
+    "link": "https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it",
+    "published": "Sat, 28 Nov 2026 14:00:00 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
+    "summary": "",
+    "link": "https://www.coindesk.com/markets/2026/11/28/bitcoin-not-delivering-the-bear-market-has-digital-asset-veteran-questioning-btc-s-value",
+    "published": "Sat, 28 Nov 2026 13:02:18 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+    "summary": "",
+    "link": "https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50",
+    "published": "Sat, 28 Nov 2026 09:32:51 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Kalshi turns to small businesses as legal battles threaten forecasts on sports",
+    "summary": "",
+    "link": "https://www.coindesk.com/business/2026/11/27/kalshi-turns-to-small-businesses-as-legal-battles-threaten-forecasts-on-sports",
+    "published": "Fri, 27 Nov 2026 13:19:10 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Bitcoin 'death cross' is coming. Here's what happened after previous 13.",
+    "summary": "",
+    "link": "https://www.coindesk.com/daybook-us/2026/11/27/bitcoin-death-cross-is-coming-here-s-what-happened-after-previous-13",
+    "published": "Fri, 27 Nov 2026 12:16:07 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Bitcoin on course to end seven-week losing streak while trailing stock rebound",
+    "summary": "",
+    "link": "https://www.coindesk.com/markets/2026/11/27/bitcoin-on-course-to-end-seven-week-losing-streak-while-trailing-stock-rebound",
+    "published": "Fri, 27 Nov 2026 11:45:47 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Live updates: Bitcoin's Thanksgiving gains prove fleeting",
+    "summary": "",
+    "link": "https://www.coindesk.com/tech/2026/11/27/live-news-bitcoin-rebounds-above-usd61-000-as-ai-stocks-lead-premarket-gains",
+    "published": "Fri, 27 Nov 2026 11:34:37 +0000",
+    "source": "CoinDesk"
+   },
+   {
+    "title": "Here’s what happened in crypto today",
+    "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Sat, 28 Nov 2026 13:55:00 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
+    "summary": "Sun also urged exchanges to issue warnings, restrict deposits and require disclosure of where funds had gone.",
+    "link": "https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Sat, 28 Nov 2026 13:28:00 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
+    "summary": "A working group will examine enhancing connectivity between domestic digital payment networks and bringing their regulations into more alignment.",
+    "link": "https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Sat, 28 Nov 2026 10:31:00 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "Binance plans Asia hub in Bhutan, receives preliminary approval",
+    "summary": "The agreement is a milestone in Binance’s effort to expand its presence in Bhutan since launching a national crypto-powered tourism payment system in 2025.",
+    "link": "https://cointelegraph.com/news/binance-receives-in-principle-approval-plans-asia-hub-in-bhutan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Sat, 28 Nov 2026 07:43:00 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "Franklin Templeton makes room for HYPE in crypto index ETF",
+    "summary": "The addition comes as US spot investment products tracking Hyperliquid’s native token reach $266.5 million in assets under management.",
+    "link": "https://cointelegraph.com/news/franklin-templeton-hype-crypto-index-etf?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Fri, 27 Nov 2026 21:15:29 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
+    "summary": "CryptoQuant data shows Bitcoin whales are breaking with historical fourth-quarter selling patterns despite a market downturn.",
+    "link": "https://cointelegraph.com/markets/bitcoin-whales-pile-btc-despite-shrinking-profit-cushion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Fri, 27 Nov 2026 19:23:00 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "China sets March 2027 rollout for blockchain identity regulations",
+    "summary": "China has issued new regulations governing blockchain-based digital identities, setting rules for cross-platform verification and data privacy.",
+    "link": "https://cointelegraph.com/news/china-march-2027-rollout-blockchain-identity-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Fri, 27 Nov 2026 17:37:23 +0000",
+    "source": "Cointelegraph"
+   },
+   {
+    "title": "Bitcoin price drops below $59K as Anthropic joins tech stock rebound",
+    "summary": "Bitcoin price volatility returned at the Wall Street open as BTC/USD dropped to local lows of $58,700 while stocks and gold headed higher.",
+    "link": "https://cointelegraph.com/markets/bitcoin-price-below-59k-anthropic-tech-stock-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Fri, 27 Nov 2026 16:48:51 +0000",
+    "source": "Cointelegraph"
+   }
+  ]
+ },
+ "youtube": []
+}
