@@ -1,0 +1,28 @@
+name: weather-bot
+
+on:
+  schedule:
+    # 21:20 UTC = 06:20 KST. GitHub 예약 실행은 보통 5~15분 늦게 시작해서 6:30 전후에 도착.
+    - cron: "20 21 * * *"
+  workflow_dispatch:   # Actions 탭에서 수동 실행(테스트용)
+
+permissions:
+  contents: read
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r weather-bot/requirements.txt
+      - name: 여수 날씨 브리핑 전송
+        working-directory: weather-bot
+        env:
+          KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python briefing.py
