@@ -219,7 +219,8 @@ def summarize_forecast(fc: dict, cur: dict | None) -> tuple[list[str], dict]:
     if waves:
         lines.append(f"🌊 파고(앞바다) 최대 {max(waves):.1f}m" + (" — 배 운항 확인 필요" if max(waves) >= 2 else ""))
     facts = {"pop": max(pops) if pops else 0, "wind": wmax, "tmn": tmn, "tmx": tmx,
-             "rain": bool(rain_hours), "wave": max(waves) if waves else None}
+             "rain": bool(rain_hours), "wave": max(waves) if waves else None,
+             "rain_range": f"{rain_hours[0][:2]}~{int(rain_hours[-1][:2]) + 1}시" if rain_hours else ""}
     return lines, facts
 
 
@@ -290,7 +291,8 @@ def openmeteo(now: datetime) -> tuple[list[str], dict]:
              f"☔ 강수확률 최대 {pop}%" + (f", 비 예상 {rain[0]}시~{int(rain[-1]) + 1}시" if rain else ""),
              f"🌬 바람 최대 {h['wind_speed_10m'][wi]:.0f}m/s {wind_dir(h['wind_direction_10m'][wi])} — "
              f"{wind_word(h['wind_speed_10m'][wi])}"]
-    return lines, {"pop": pop, "wind": h["wind_speed_10m"][wi], "tmn": tmn, "tmx": tmx, "rain": bool(rain), "wave": None}
+    return lines, {"pop": pop, "wind": h["wind_speed_10m"][wi], "tmn": tmn, "tmx": tmx, "rain": bool(rain), "wave": None,
+                   "rain_range": f"{rain[0]}~{int(rain[-1]) + 1}시" if rain else ""}
 
 
 def openmeteo_air() -> dict:
@@ -301,7 +303,8 @@ def openmeteo_air() -> dict:
 
 
 # ── 조립 ──────────────────────────────────────────────────────────────────
-def build(now: datetime) -> str:
+def build(now: datetime) -> tuple[str, str]:
+    """(텔레그램용 전체 브리핑, 카카오톡용 200자 요약)을 돌려준다."""
     notes: list[str] = []
     sources: list[str] = []
 
@@ -398,7 +401,26 @@ def build(now: datetime) -> str:
     if notes:
         out += ["", "참고(수집 문제):"] + [f"- {n[:160]}" for n in notes]
     out.append("상세: https://www.weather.go.kr  |  https://www.airkorea.or.kr")
-    return "\n".join(out)
+    return "\n".join(out), short_text(now, wd, todo, warn_now, warn_err, facts, g10, g25)
+
+
+def short_text(now, wd, todo, warn_now, warn_err, facts, g10, g25) -> str:
+    """카카오톡 기본 텍스트 템플릿은 200자 제한 → 핵심만."""
+    L = [f"🌅 {PLACE} {now:%m/%d}({wd}) 날씨"]
+    if warn_err:
+        L.append("특보: 조회 실패(기상청 앱 확인)")
+    else:
+        L.append("🚨 " + ", ".join(w.split(" (")[0] for w in warn_now) if warn_now else "특보: 없음")
+    if facts:
+        if facts.get("tmn") is not None and facts.get("tmx") is not None:
+            L.append(f"🌡 최저 {facts['tmn']:.0f}℃ / 최고 {facts['tmx']:.0f}℃")
+        rain = f"☔ 비 {facts['rain_range']} " if facts.get("rain_range") else "☔ "
+        L.append(f"{rain}강수확률 {facts.get('pop', 0)}%")
+        L.append(f"🌬 바람 최대 {facts.get('wind', 0):.0f}m/s")
+    L.append(f"😷 미세 {g10} · 초미세 {g25}")
+    L.append("👉 " + " · ".join(t.split(" ", 1)[-1] for t in todo))
+    text = "\n".join(L)
+    return text if len(text) <= 200 else text[:197] + "…"
 
 
 def send_telegram(text: str):
@@ -413,8 +435,34 @@ def send_telegram(text: str):
 
 
 if __name__ == "__main__":
-    msg = build(now_kst())
+    import kakao
+
+    msg, short = build(now_kst())
     print(msg)
-    if "--dry-run" not in sys.argv:
+    print("\n── 카카오톡용 요약 ──\n" + short)
+    if "--dry-run" in sys.argv:
+        sys.exit(0)
+
+    failed = []
+    try:
         send_telegram(msg)
         print("\n✅ 텔레그램 전송 완료")
+    except Exception as e:
+        failed.append(f"텔레그램: {e}")
+
+    if kakao.configured():
+        try:
+            kakao.send(short)
+            print("✅ 카카오톡 전송 완료")
+        except Exception as e:
+            failed.append(f"카카오톡: {e}")
+            try:  # 카톡이 실패하면 텔레그램으로 알려준다
+                send_telegram(f"⚠️ 아내 카톡 브리핑 전송 실패\n{str(e)[:300]}\n\n{kakao.FIX_HINT}")
+            except Exception:
+                pass
+    else:
+        print("ℹ️ 카카오톡 설정 없음 → 건너뜀")
+
+    if failed:
+        print("\n".join("❌ " + f for f in failed))
+        sys.exit(1)

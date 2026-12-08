@@ -25,4 +25,27 @@ jobs:
           KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_FRIEND_UUID: ${{ secrets.KAKAO_FRIEND_UUID }}
+          KAKAO_NEW_REFRESH_FILE: ${{ runner.temp }}/kakao_refresh
         run: python briefing.py
+
+      # 카카오 리프레시 토큰(2개월 유효)이 갱신되면 Secret을 자동으로 바꿔 넣는다. GH_PAT 필요.
+      - name: 카카오 토큰 자동 갱신
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          F="${{ runner.temp }}/kakao_refresh"
+          [ -s "$F" ] || exit 0
+          echo "::add-mask::$(cat "$F")"
+          if [ -n "$GH_TOKEN" ] && gh secret set KAKAO_REFRESH_TOKEN --repo "${{ github.repository }}" < "$F"; then
+            echo "✅ KAKAO_REFRESH_TOKEN 갱신 완료"
+          else
+            cd weather-bot && python -c "import briefing; briefing.send_telegram('⚠️ 카톡 토큰이 곧 만료돼요. GH_PAT가 없어 자동 갱신 실패 → Actions에서 kakao-setup 을 다시 실행하세요.')"
+          fi
+          rm -f "$F"

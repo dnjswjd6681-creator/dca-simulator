@@ -1,0 +1,53 @@
+name: kakao-setup
+
+# 카카오톡 연결 1회 설정 (리프레시 토큰이 만료됐을 때도 이걸 다시 실행)
+# 순서는 weather-bot/README.md '카카오톡 설정' 참고
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "인가 코드 (https://localhost/?code=여기부분). 발급 후 10분 안에 실행"
+        required: true
+      friend_name:
+        description: "받는 사람 카톡 이름 일부 (친구가 1명뿐이면 비워도 됨 / me = 나와의 채팅)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r weather-bot/requirements.txt
+      - name: 토큰 발급 + 받는 사람 찾기 + 테스트 발송
+        working-directory: weather-bot
+        env:
+          KAKAO_AUTH_CODE: ${{ inputs.code }}
+          KAKAO_FRIEND_NAME: ${{ inputs.friend_name }}
+          KAKAO_REDIRECT_URI: https://localhost
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_OUT_DIR: ${{ runner.temp }}/kakao
+        run: python kakao.py setup
+      - name: GitHub Secrets에 저장
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          D="${{ runner.temp }}/kakao"
+          echo "::add-mask::$(cat "$D/refresh")"
+          echo "::add-mask::$(cat "$D/uuid")"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "❌ GH_PAT Secret이 없어서 자동 저장을 못 했어요. README의 'GH_PAT 만들기'를 먼저 해주세요."
+            exit 1
+          fi
+          gh secret set KAKAO_REFRESH_TOKEN --repo "${{ github.repository }}" < "$D/refresh"
+          gh secret set KAKAO_FRIEND_UUID --repo "${{ github.repository }}" < "$D/uuid"
+          rm -rf "$D"
+          echo "✅ KAKAO_REFRESH_TOKEN, KAKAO_FRIEND_UUID 저장 완료"
