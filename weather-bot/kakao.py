@@ -107,6 +107,17 @@ def _hide(name: str) -> str:  # 공개 로그용: 첫 글자만
     return (name[:1] + "*" * max(len(name) - 1, 1)) if name else "?"
 
 
+def connect_only(code: str, redirect_uri: str):
+    """받는 사람(아내) 계정을 앱에 '연결'만 한다.
+    카카오는 동의만으로는 연결되지 않고, 인가 코드를 토큰으로 바꿀 때 연결(가입) 처리된다.
+    연결돼야 보내는 사람의 친구 목록에 나타난다. 토큰은 저장하지 않고 버린다."""
+    j = _token_req({"grant_type": "authorization_code", "code": code.strip(), "redirect_uri": redirect_uri})
+    print(f"✅ 받는 사람 계정이 앱에 연결됐어요 (동의한 권한: {j.get('scope', '')})")
+    if "friends" not in j.get("scope", ""):
+        print("⚠️ 친구목록 권한이 빠져 있어요. 동의 화면에서 '전체 동의'로 다시 해주세요.")
+    print("→ 이제 '내 계정' 모드로 본인 코드를 넣어 다시 실행하세요.")
+
+
 def setup(code: str, redirect_uri: str, friend_name: str, out_dir: str):
     """인가 코드 → 토큰 발급 → 받는 사람 uuid 찾기 → 테스트 발송. 결과는 파일로만 남긴다."""
     j = _token_req({"grant_type": "authorization_code", "code": code.strip(), "redirect_uri": redirect_uri})
@@ -127,7 +138,7 @@ def setup(code: str, redirect_uri: str, friend_name: str, out_dir: str):
         if len(cand) != 1:
             raise SystemExit(
                 "❌ 받는 사람을 하나로 정하지 못했어요. "
-                + ("친구 목록이 비어 있음 → 아내가 앱 팀원 초대를 수락하고, 아내 계정으로도 한 번 로그인·동의했는지 확인하세요."
+                + ("친구 목록이 비어 있음 → 먼저 '아내 계정 연결' 모드로 아내 코드를 넣어 실행했는지 확인하세요."
                    if not fl else "friend_name 칸에 아내 카톡 이름(일부)을 넣고 다시 실행하세요."))
         uuid = cand[0]["uuid"]
         print(f"받는 사람: {_hide(cand[0].get('profile_nickname', ''))}")
@@ -142,7 +153,9 @@ def setup(code: str, redirect_uri: str, friend_name: str, out_dir: str):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) >= 2 and sys.argv[1] == "setup":
+    if len(sys.argv) >= 2 and sys.argv[1] == "connect":
+        connect_only(_env("KAKAO_AUTH_CODE"), _env("KAKAO_REDIRECT_URI") or "https://localhost")
+    elif len(sys.argv) >= 2 and sys.argv[1] == "setup":
         setup(_env("KAKAO_AUTH_CODE"), _env("KAKAO_REDIRECT_URI") or "https://localhost",
               _env("KAKAO_FRIEND_NAME"), _env("KAKAO_OUT_DIR") or "kakao_out")
     else:

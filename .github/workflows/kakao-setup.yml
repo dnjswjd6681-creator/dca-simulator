@@ -8,6 +8,12 @@ on:
       code:
         description: "인가 코드 (https://localhost/?code=여기부분). 발급 후 10분 안에 실행"
         required: true
+      mode:
+        description: "누구 코드인가요? 1) 아내 코드로 먼저 '아내 계정 연결' → 2) 내 코드로 '내 계정 연결'"
+        required: true
+        default: "내 계정 연결 + 테스트 발송"
+        type: choice
+        options: ["아내 계정 연결", "내 계정 연결 + 테스트 발송"]
       friend_name:
         description: "받는 사람 카톡 이름 일부 (친구가 1명뿐이면 비워도 됨 / me = 나와의 채팅)"
         required: false
@@ -39,12 +45,18 @@ jobs:
           echo "::add-mask::$CODE"
           export KAKAO_AUTH_CODE="$CODE"
           export KAKAO_FRIEND_NAME="$(jq -r '.inputs.friend_name // ""' "$GITHUB_EVENT_PATH")"
-          python kakao.py setup
+          if [ "${{ inputs.mode }}" = "아내 계정 연결" ]; then
+            python kakao.py connect
+            mkdir -p "$KAKAO_OUT_DIR" && touch "$KAKAO_OUT_DIR/connect_only"
+          else
+            python kakao.py setup
+          fi
       - name: GitHub Secrets에 저장
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           D="${{ runner.temp }}/kakao"
+          if [ -f "$D/connect_only" ]; then echo "아내 계정 연결만 한 실행이라 저장할 것 없음"; exit 0; fi
           echo "::add-mask::$(cat "$D/refresh")"
           echo "::add-mask::$(cat "$D/uuid")"
           if [ -z "$GH_TOKEN" ]; then

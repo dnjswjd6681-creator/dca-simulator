@@ -69,6 +69,12 @@ https://kauth.kakao.com/oauth/authorize?response_type=code&redirect_uri=https://
 
 왜 필요? 카톡 토큰은 2개월마다 바뀌는데, 이 토큰이 있으면 봇이 Secret을 스스로 갱신해서 **다시 설정할 일이 없음.**
 
+### 4-0) 아내 계정 연결 (먼저!)
+카카오는 '동의'만으로는 연결이 안 되고, 코드를 토큰으로 바꿔야 연결됩니다. 연결돼야 내 친구 목록에 나타나요.
+1. 시크릿 창에서 **아내 계정**으로 연결 주소 열기 → 전체 동의 → 주소창의 `code=` 뒷부분 복사
+2. Actions → kakao-setup → Run workflow → mode: **아내 계정 연결**, code: 아내 코드
+3. 성공하면 아내 카카오계정 '연결된 서비스'에 여수날씨가 보임
+
 ### 4) 내 계정으로 연결 (kakao-setup 실행)
 1. **내** 카톡 계정으로 2)와 같은 주소 열기 → 동의
 2. 주소창이 `https://localhost/?code=XXXXXXXX` 로 바뀜 → **`code=` 뒤 부분만** 복사 (10분 안에 써야 함, 1회용)
