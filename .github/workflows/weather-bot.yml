@@ -2,24 +2,54 @@ name: weather-bot
 
 on:
   schedule:
-    # 21:20 UTC = 06:20 KST. GitHub 예약 실행은 보통 5~15분 늦게 시작해서 6:30 전후에 도착.
-    - cron: "20 21 * * *"
-  workflow_dispatch:   # Actions 탭에서 수동 실행(테스트용)
+    # GitHub 예약 실행은 늦거나 가끔 아예 빠진다 → 3번 걸어두고, 오늘 이미 보냈으면 나머지는 건너뜀
+    - cron: "5 21 * * *"    # 06:05 KST
+    - cron: "20 21 * * *"   # 06:20 KST
+    - cron: "40 21 * * *"   # 06:40 KST
+  workflow_dispatch:   # Actions 탭에서 수동 실행(테스트용, 중복 검사 안 함)
 
 permissions:
   contents: read
+  actions: write   # 오늘 보냈는지 확인 + 60일 비활성 자동 중지 방지
+
+concurrency:
+  group: weather-bot
+  cancel-in-progress: false
 
 jobs:
   brief:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: 오늘 이미 보냈는지 확인
+        id: dedupe
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          hour=$(TZ=Asia/Seoul date +%H)
+          if [ "$hour" -ge 12 ]; then
+            echo "정오가 지나 늦게 실행됨 → 아침 브리핑 건너뜀"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # 오늘(KST) 오전에 성공한 실행(예약 또는 수동)이 있으면 건너뜀
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/weather-bot.yml/runs?per_page=20&status=success" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})
+                   | (.created_at | fromdateiso8601 + 32400) as \$t
+                   | select((\$t | strftime(\"%Y-%m-%d\")) == \"$today\" and (\$t | strftime(\"%H\") | tonumber) >= 5 and (\$t | strftime(\"%H\") | tonumber) < 12)] | length")
+          echo "오늘 오전 성공 실행: $n 건"
+          echo "skip=$([ "$n" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
+        if: steps.dedupe.outputs.skip != 'true'
       - uses: actions/setup-python@v5
+        if: steps.dedupe.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - run: pip install -r weather-bot/requirements.txt
+        if: steps.dedupe.outputs.skip != 'true'
       - name: 여수 날씨 브리핑 전송
+        if: steps.dedupe.outputs.skip != 'true'
         working-directory: weather-bot
         env:
           KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
@@ -34,7 +64,7 @@ jobs:
 
       # 카카오 리프레시 토큰(2개월 유효)이 갱신되면 Secret을 자동으로 바꿔 넣는다. GH_PAT 필요.
       - name: 카카오 토큰 자동 갱신
-        if: always()
+        if: always() && steps.dedupe.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -46,6 +76,15 @@ jobs:
           if [ -n "$GH_TOKEN" ] && gh secret set KAKAO_REFRESH_TOKEN --repo "${{ github.repository }}" < "$F"; then
             echo "✅ KAKAO_REFRESH_TOKEN 갱신 완료"
           else
-            cd weather-bot && python -c "import briefing; briefing.send_telegram('⚠️ 카톡 토큰이 곧 만료돼요. GH_PAT가 없어 자동 갱신 실패 → Actions에서 kakao-setup 을 다시 실행하세요.')"
+            cd weather-bot && python -c "import briefing; briefing.send_telegram('⚠️ 카톡 토큰이 곧 만료돼요. 자동 갱신 실패 → Actions에서 kakao-setup 을 다시 실행하세요.')"
           fi
           rm -f "$F"
+
+      # 공개 저장소는 60일간 커밋이 없으면 예약 실행이 자동 중지됨 → 매달 1일 다시 '활성화' 호출
+      - name: 예약 실행 자동 중지 방지
+        if: github.event_name == 'schedule' && steps.dedupe.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(TZ=Asia/Seoul date +%d)" = "01" ] || exit 0
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/weather-bot.yml/enable" && echo "✅ keepalive"
