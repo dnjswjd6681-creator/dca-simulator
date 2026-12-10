@@ -2,11 +2,19 @@ name: weather-bot
 
 on:
   schedule:
-    # GitHub 예약 실행은 늦거나 가끔 아예 빠진다 → 3번 걸어두고, 오늘 이미 보냈으면 나머지는 건너뜀
+    # ⚠️ 이 저장소에서 GitHub 예약 실행은 6~11시간씩 늦게 돌았다 → 예비용으로만 남겨둠.
+    #    정오 이후에 늦게 돌면 아무것도 안 보내고, 오늘 이미 보냈어도 건너뜀.
     - cron: "5 21 * * *"    # 06:05 KST
     - cron: "20 21 * * *"   # 06:20 KST
     - cron: "40 21 * * *"   # 06:40 KST
-  workflow_dispatch:   # Actions 탭에서 수동 실행(테스트용, 중복 검사 안 함)
+  # 진짜 알람시계: cron-job.org가 매일 06:20 KST에 이 API를 호출 (source=cron → 중복 검사 적용)
+  # Actions 탭에서 직접 누르면 source=manual → 중복 검사 없이 바로 전송 (테스트용)
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "manual = 바로 전송 / cron = 오늘 이미 보냈으면 건너뜀"
+        required: false
+        default: manual
 
 permissions:
   contents: read
@@ -23,7 +31,7 @@ jobs:
     steps:
       - name: 오늘 이미 보냈는지 확인
         id: dedupe
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.source == 'cron'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
