@@ -13,7 +13,7 @@ on:
         required: true
         default: "내 계정 연결 + 테스트 발송"
         type: choice
-        options: ["아내 계정 연결", "내 계정 연결 + 테스트 발송"]
+        options: ["아내 계정 연결", "내 계정 연결 + 테스트 발송", "아내 나와의 채팅으로 받기"]
       friend_name:
         description: "받는 사람 카톡 이름 일부 (친구가 1명뿐이면 비워도 됨 / me = 나와의 채팅)"
         required: false
@@ -48,6 +48,10 @@ jobs:
           if [ "${{ inputs.mode }}" = "아내 계정 연결" ]; then
             python kakao.py connect
             mkdir -p "$KAKAO_OUT_DIR" && touch "$KAKAO_OUT_DIR/connect_only"
+          elif [ "${{ inputs.mode }}" = "아내 나와의 채팅으로 받기" ]; then
+            # 아내 코드로 아내 계정 토큰을 받아, 아내가 자기 자신(나와의 채팅)에게 보내게 한다
+            export KAKAO_FRIEND_NAME=me
+            python kakao.py setup
           else
             python kakao.py setup
           fi

@@ -455,9 +455,11 @@ if __name__ == "__main__":
             kakao.send(short)
             print("✅ 카카오톡 전송 완료")
         except Exception as e:
-            failed.append(f"카카오톡: {e}")
+            # 카톡 실패는 실행 실패로 치지 않는다 (텔레그램이 갔으면 '오늘 보냄'으로 기록돼야
+            # 늦게 도는 GitHub 예비 실행이 텔레그램을 또 보내지 않음). 대신 텔레그램으로 알린다.
+            print(f"❌ 카카오톡: {e}")
             try:  # 카톡이 실패하면 텔레그램으로 알려준다
-                send_telegram(f"⚠️ 아내 카톡 브리핑 전송 실패\n{str(e)[:300]}\n\n{kakao.FIX_HINT}")
+                send_telegram(f"⚠️ 아내 카톡 브리핑 전송 실패 (텔레그램 브리핑은 정상)\n{str(e)[:300]}\n\n{kakao.FIX_HINT}")
             except Exception:
                 pass
     else:
