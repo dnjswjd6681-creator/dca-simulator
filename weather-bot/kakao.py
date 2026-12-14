@@ -39,6 +39,9 @@ def _env(name: str) -> str:
 
 
 def configured() -> bool:
+    # KAKAO_ENABLED=false 이면 카톡 발송 중단 (Secrets는 그대로 두고 언제든 다시 켤 수 있음)
+    if _env("KAKAO_ENABLED").lower() in ("false", "0", "no", "off"):
+        return False
     return all(_env(k) for k in ("KAKAO_REST_API_KEY", "KAKAO_REFRESH_TOKEN", "KAKAO_FRIEND_UUID"))
 
 

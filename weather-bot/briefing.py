@@ -150,12 +150,13 @@ def kma_forecast(now: datetime) -> dict:
     j = data_go("/1360000/VilageFcstInfoService_2.0/getVilageFcst", {
         "pageNo": 1, "numOfRows": 1000, "dataType": "JSON",
         "base_date": base.strftime("%Y%m%d"), "base_time": base.strftime("%H00"), "nx": nx, "ny": ny})
-    today = now.strftime("%Y%m%d")
-    hours: dict[str, dict] = {}
+    today, tmr = now.strftime("%Y%m%d"), (now + timedelta(days=1)).strftime("%Y%m%d")
+    days: dict[str, dict[str, dict]] = {today: {}, tmr: {}}
     for it in items(j):
-        if it["fcstDate"] == today:
-            hours.setdefault(it["fcstTime"], {})[it["category"]] = it["fcstValue"]
-    return {"hours": dict(sorted(hours.items())), "base": base.strftime("%m/%d %H:00"), "grid": (nx, ny)}
+        if it["fcstDate"] in days:
+            days[it["fcstDate"]].setdefault(it["fcstTime"], {})[it["category"]] = it["fcstValue"]
+    return {"hours": dict(sorted(days[today].items())), "hours_tmr": dict(sorted(days[tmr].items())),
+            "base": base.strftime("%m/%d %H:00"), "grid": (nx, ny)}
 
 
 def kma_now(now: datetime) -> dict:
@@ -169,8 +170,9 @@ def kma_now(now: datetime) -> dict:
     return d
 
 
-def summarize_forecast(fc: dict, cur: dict | None) -> tuple[list[str], dict]:
-    hrs = fc["hours"]
+def summarize_forecast(hrs: dict, cur: dict | None) -> tuple[list[str], dict]:
+    if not hrs:
+        return ["  예보 자료 없음"], {}
     future = {h: v for h, v in hrs.items() if int(h[:2]) >= 6}
     tmps = [to_f(v.get("TMP")) for v in hrs.values() if v.get("TMP") is not None]
     tmn = next((to_f(v["TMN"]) for v in hrs.values() if "TMN" in v), None)
@@ -264,29 +266,33 @@ def air_forecast(now: datetime) -> dict[str, str]:
         j = data_go("/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth", {
             "returnType": "json", "numOfRows": 20, "pageNo": 1,
             "searchDate": now.strftime("%Y-%m-%d"), "InformCode": code})
-        today = [i for i in items(j) if i.get("informData") == now.strftime("%Y-%m-%d")]
-        if not today:
-            continue
-        latest = max(today, key=lambda i: i.get("dataTime", ""))
-        m = re.search(AIR_REGION + r"\s*:\s*([^,]+)", latest.get("informGrade", ""))
-        if m:
-            out[code] = m.group(1).strip()
-        out[code + "_cause"] = latest.get("informCause", "").replace("○", "").strip()
+        for suffix, day in (("", now), ("_tmr", now + timedelta(days=1))):
+            rows = [i for i in items(j) if i.get("informData") == day.strftime("%Y-%m-%d")]
+            if not rows:
+                continue
+            latest = max(rows, key=lambda i: i.get("dataTime", ""))
+            m = re.search(AIR_REGION + r"\s*:\s*([^,]+)", latest.get("informGrade", ""))
+            if m:
+                out[code + suffix] = m.group(1).strip()
+            if not suffix:
+                out[code + "_cause"] = latest.get("informCause", "").replace("○", "").strip()
     return out
 
 
 # ── 대체 자료: Open-Meteo (키 불필요, 모델 예측값) ─────────────────────────
-def openmeteo(now: datetime) -> tuple[list[str], dict]:
+def openmeteo(now: datetime, day: int = 0) -> tuple[list[str], dict]:
+    """day=0 오늘, day=1 내일."""
     r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=TIMEOUT, params={
-        "latitude": LAT, "longitude": LON, "timezone": "Asia/Seoul", "forecast_days": 1,
+        "latitude": LAT, "longitude": LON, "timezone": "Asia/Seoul", "forecast_days": 2,
         "hourly": "temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m",
         "daily": "temperature_2m_min,temperature_2m_max", "wind_speed_unit": "ms"}).json()
     h, d = r["hourly"], r["daily"]
-    idx = [i for i, t in enumerate(h["time"]) if int(t[11:13]) >= 6]
+    date = d["time"][day]
+    idx = [i for i, t in enumerate(h["time"]) if t.startswith(date) and int(t[11:13]) >= 6]
     pop = max(h["precipitation_probability"][i] or 0 for i in idx)
     wi = max(idx, key=lambda i: h["wind_speed_10m"][i])
     rain = [h["time"][i][11:13] for i in idx if (h["precipitation"][i] or 0) > 0.1]
-    tmn, tmx = d["temperature_2m_min"][0], d["temperature_2m_max"][0]
+    tmn, tmx = d["temperature_2m_min"][day], d["temperature_2m_max"][day]
     lines = [f"🌡 최저 {tmn:.0f}℃ / 최고 {tmx:.0f}℃  (일교차 {tmx - tmn:.0f}℃)",
              f"☔ 강수확률 최대 {pop}%" + (f", 비 예상 {rain[0]}시~{int(rain[-1]) + 1}시" if rain else ""),
              f"🌬 바람 최대 {h['wind_speed_10m'][wi]:.0f}m/s {wind_dir(h['wind_direction_10m'][wi])} — "
@@ -303,6 +309,27 @@ def openmeteo_air() -> dict:
 
 
 # ── 조립 ──────────────────────────────────────────────────────────────────
+def advice(facts: dict, warns: list, grades: tuple) -> list[str]:
+    todo = []
+    if warns:
+        todo.append("⚠️ 특보 발효 중")
+    if facts.get("rain") or facts.get("pop", 0) >= 60:
+        todo.append("☂️ 우산 챙기기")
+    elif facts.get("pop", 0) >= 30:
+        todo.append("🌂 작은 우산 권장")
+    if facts.get("wind", 0) >= 9:
+        todo.append("🌬 강풍 주의")
+    if (facts.get("wave") or 0) >= 2:
+        todo.append("⛴ 해상 운항 확인")
+    if any(g in ("나쁨", "매우나쁨") for g in grades):
+        todo.append("😷 마스크")
+    if facts.get("tmn") is not None and facts["tmn"] <= 0:
+        todo.append("🧤 영하·빙판 주의")
+    if facts.get("tmn") is not None and facts.get("tmx") is not None and facts["tmx"] - facts["tmn"] >= 10:
+        todo.append("🧥 일교차 큼(겉옷)")
+    return todo
+
+
 def build(now: datetime) -> tuple[str, str]:
     """(텔레그램용 전체 브리핑, 카카오톡용 200자 요약)을 돌려준다."""
     notes: list[str] = []
@@ -324,15 +351,18 @@ def build(now: datetime) -> tuple[str, str]:
             cur = kma_now(now)
         except Exception as e:
             notes.append(f"현재 관측 수집 실패: {e}")
-        wx_lines, facts = summarize_forecast(fc, cur)
+        wx_lines, facts = summarize_forecast(fc["hours"], cur)
+        tmr_lines, tmr_facts = summarize_forecast(fc["hours_tmr"], None)
         sources.append(f"기상청 단기예보({fc['base']} 발표)")
     except Exception as e:
         notes.append(f"기상청 예보 수집 실패 → Open-Meteo 모델값으로 대체 ({e})")
         try:
-            wx_lines, facts = openmeteo(now)
+            wx_lines, facts = openmeteo(now, 0)
+            tmr_lines, tmr_facts = openmeteo(now, 1)
             sources.append("Open-Meteo(모델, 보조)")
         except Exception as e2:
             wx_lines, facts = [f"⚠️ 날씨 자료 수집 실패: {str(e2)[:120]}"], {}
+            tmr_lines, tmr_facts = ["⚠️ 내일 날씨 자료 수집 실패"], {}
 
     # 미세먼지
     air, fcst = None, {}
@@ -355,23 +385,7 @@ def build(now: datetime) -> tuple[str, str]:
     g25 = fcst.get("PM25") or pm_grade("pm25", pm25)
 
     # 한 줄 결론
-    todo = []
-    if warn_now:
-        todo.append("⚠️ 특보 발효 중")
-    if facts.get("rain") or facts.get("pop", 0) >= 60:
-        todo.append("☂️ 우산 챙기기")
-    elif facts.get("pop", 0) >= 30:
-        todo.append("🌂 작은 우산 권장")
-    if facts.get("wind", 0) >= 9:
-        todo.append("🌬 강풍 주의")
-    if (facts.get("wave") or 0) >= 2:
-        todo.append("⛴ 해상 운항 확인")
-    if any(g in ("나쁨", "매우나쁨") for g in (g10, g25)):
-        todo.append("😷 마스크")
-    if facts.get("tmn") is not None and facts["tmn"] <= 0:
-        todo.append("🧤 영하·빙판 주의")
-    if facts.get("tmn") is not None and facts.get("tmx") is not None and facts["tmx"] - facts["tmn"] >= 10:
-        todo.append("🧥 일교차 큼(겉옷)")
+    todo = advice(facts, warn_now, (g10, g25))
     if not facts or warn_err:
         todo.append("❓ 일부 자료 수집 실패 — 기상청 앱으로 확인")
     elif not todo:
@@ -397,6 +411,17 @@ def build(now: datetime) -> tuple[str, str]:
             out.append(f"  └ {cause[:120]}")
     if not air and not fcst:
         out.append("  ⚠️ 미세먼지 자료 수집 실패")
+
+    tmr = now + timedelta(days=1)
+    tg10, tg25 = fcst.get("PM10_tmr", "?"), fcst.get("PM25_tmr", "?")
+    tmr_todo = advice(tmr_facts, [], (tg10, tg25)) if tmr_facts else []
+    out += ["", f"【내일 {tmr:%m/%d}({'월화수목금토일'[tmr.weekday()]}) 날씨】",
+            "  👉 " + (" · ".join(tmr_todo) if tmr_todo else ("특이사항 없음" if tmr_facts else "자료 없음"))]
+    out += tmr_lines
+    if fcst.get("PM10_tmr") or fcst.get("PM25_tmr"):
+        out.append(f"😷 내일 {AIR_REGION} 미세먼지 예보: 미세 {tg10} / 초미세 {tg25}")
+    if warn_pre:
+        out.append("🔔 위 예비특보도 함께 확인")
     out += ["", "출처: " + ", ".join(sources)]
     if notes:
         out += ["", "참고(수집 문제):"] + [f"- {n[:160]}" for n in notes]

@@ -63,6 +63,8 @@ jobs:
           KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # ⏸ 아내 카톡 발송 잠정 중단. 다시 켜려면 "false"를 "true"로 바꾸기
+          KAKAO_ENABLED: "false"
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
